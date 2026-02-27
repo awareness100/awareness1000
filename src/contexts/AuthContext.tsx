@@ -91,10 +91,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const logout = async () => {
+const logout = async () => {
+  try {
     await supabase.auth.signOut();
+  } catch (err) {
+    console.error('Logout error:', err);
+  } finally {
     setUser(null);
-  };
+    // إعادة تحميل الصفحة لتنظيف كل شيء
+    window.location.href = '/login';
+  }
+};
 
   const refreshUser = async () => {
     const { data: { session } } = await supabase.auth.getSession();
